@@ -1,0 +1,24 @@
+# Flow Name: Power Automate | Manipulate Excel Data using SQL - Sample
+# Copy the text and paste in a new PAD Flow, this will rebuild the Flow.
+# The 'Excel_File_Path' variable contains the file path of the sample Excel file. The 'Get special folder' action retrieves the path of the Local Application Data folder that is a part of the final file path.
+DISABLE Folder.GetSpecialFolder SpecialFolder: Folder.SpecialFolder.LocalApplicationData SpecialFolderPath=> SpecialFolderPath
+@@CustomNote: 'Change this to your user folder'
+SET Excel_File_Path TO $'''C:\\Users\\[YOURUSERNAME]\\PAD\\PAD Flow Samples\\Financial Sample.xlsx'''
+/# The following actions use a standard connection string to connect with the Excel file and run SQL queries on it. To use these actions, ensure that the appropriate drivers have been installed. To find more information, please refer to: https://docs.microsoft.com/power-automate/desktop-flows/how-to/sql-queries-excel
+#/
+Database.Connect.Connect ConnectionString: $'''Provider=Microsoft.ACE.OLEDB.12.0;Data Source=%Excel_File_Path%;Extended Properties=\"Excel 12.0 Xml;HDR=YES\";''' Connection=> SQLConnection
+Database.ExecuteSqlStatement.Execute Connection: SQLConnection Statement: $'''SELECT
+*
+FROM
+[Sheet1$];''' Timeout: 30 Result=> QueryResult
+Database.ExecuteSqlStatement.Execute Connection: SQLConnection Statement: $'''SELECT
+[Country]
+FROM
+[Sheet1$]
+WHERE
+[Country] =\'United States of America\';''' Timeout: 30 Result=> QueryResult2
+Database.ExecuteSqlStatement.Execute Connection: SQLConnection Statement: $'''INSERT INTO [Sheet1$] ([Segment], [Country], [Product], [Discount Band], [Units Sold], [Manufacturing Price], [Sale Price], [Gross Sales], [Discounts], [Sales], [COGS], [Profit], [Date], [Month Number], [Month Name], [Year]) VALUES (\'Midmarket\', \'Greece\', \'Paseo\', \'None\', 2408, 10, 24, 57792, 0, 57792, 24080, 33712.00, \'8/24/2021\', 8, \'August\', 2026);''' Timeout: 30 Result=> QueryResult3
+Database.ExecuteSqlStatement.Execute Connection: SQLConnection Statement: $'''UPDATE [Sheet1$]
+SET [Units Sold] = \'1000\'
+WHERE [Product] = \'Carretera\';''' Timeout: 30 Result=> QueryResult4
+Database.Close Connection: SQLConnection
