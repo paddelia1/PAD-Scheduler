@@ -74,7 +74,7 @@ Two sample flows in the `PAD Flow Samples` folder show what free Power Automate 
 4. Find the line with the Excel file path and replace it with the full path to the data file on your computer.
 5. **Save** the flow. Publish it if your version of Power Automate shows a **Publish** button.
 6. Click **Run** and watch it for your own enlightenment.
-7. To schedule it, copy its run URL into a flow list, as described in **Collecting a flow's run URL** above.
+7. To run or schedule it from PAD Flow Runner, select the `PAD Flows Samples` list, click **Edit** and replace the placeholder run URL with yours, as described in **Collecting a flow's run URL** above.
 
 The SQL sample follows Microsoft's example of the same name.
 
