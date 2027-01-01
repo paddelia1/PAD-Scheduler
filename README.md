@@ -48,7 +48,7 @@ powershell -ExecutionPolicy Bypass -File .\Run-PADFlows-Interactive.ps1
 PAD Scheduler is my own design, built with AI as an assistant.
 
 - **What I did:** I spent years running my PAD flows on a schedule with scripts and a separate scheduling program, and wanted one tool with a simple window. I own the design, the flow and the business logic.
-- **What AI did:** Claude is my main tool: several of its models, Claude Code, and the Claude app set up with my own preferences and skills. Claude and its agents wrote the bulk of the PowerShell code under my direction and helped manage this repository. Gemini, ChatGPT, Kiro and Perplexity have a smaller role, for research and cross-checks.
+- **What AI did:** Claude is my main tool: several of its models, Claude Code, and the Claude app set up with my own preferences and skills. Claude and its agents wrote the bulk of the PowerShell code under my direction and helped manage this repository. I also use Copilot in VS Code, switching models to suit the task. Gemini, ChatGPT, Kiro and Perplexity have a smaller role, for research and cross-checks.
 - **How it was checked:** I review the code for correctness and have AI change it when I want a different pattern or approach. My own flows now run on this scheduler. The sample web form flow completed the RPA Challenge with [70 out of 70 fields](Doc/images/rpa-challenge-score.png) correct.
 
 I build my own PAD flows without AI. The web form sample is an exception: it was made with Microsoft Copilot and Claude.
