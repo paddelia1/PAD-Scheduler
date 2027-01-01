@@ -46,6 +46,8 @@ Each row in a flow list needs the run URL of one PAD flow.
 
 4. Paste it in the `RunUrl` column (**Create List...** or **Edit**).
 
+The URLs in `Flows\Sample Flows.csv` are examples and will not work in your PAD environment. For each sample flow you want to run, paste its flow text into a new flow in Power Automate for desktop, save and publish the flow, then collect its run URL using the steps above. Edit the matching row in `Sample Flows.csv` and replace its example `RunUrl` with your own.
+
 ## Support
 
 ![Support options](images/support-options.png)
@@ -72,9 +74,9 @@ Two sample flows in the `PAD Flow Samples` folder show what free Power Automate 
 2. Open the flow text file in Notepad, select all and copy.
 3. Click in the empty flow designer workspace and paste. The actions are rebuilt.
 4. Find the line with the Excel file path and replace it with the full path to the data file on your computer.
-5. **Save** the flow. Publish it if your version of Power Automate shows a **Publish** button.
+5. **Save and publish** the flow.
 6. Click **Run** and watch it for your own enlightenment.
-7. To run or schedule it from PAD Scheduler, select the `Sample Flows` list, click **Edit** and replace the placeholder run URL with yours, as described in **Collecting a flow's run URL** above.
+7. Collect the flow's run URL as described in **Collecting a flow's run URL** above. To run or schedule it from PAD Scheduler, select the `Sample Flows` list, click **Edit** and replace that sample's `RunUrl` with yours. The bundled sample URL will not work in your environment.
 
 The SQL sample follows Microsoft's example of the same name.
 

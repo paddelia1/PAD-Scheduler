@@ -38,6 +38,8 @@ powershell -ExecutionPolicy Bypass -File .\Run-PADFlows-Interactive.ps1
 
 ## 5. Create your first list
 
+The run URLs in `Flows\Sample Flows.csv` are examples and will not work in your PAD environment. If you use the sample flows, first paste the flow text into a new flow in Power Automate for desktop, save and publish it, then collect its run URL and replace the sample URL in the matching row. See [Collecting a flow's run URL](User-Guide.md#collecting-a-flows-run-url).
+
 1. Click **Create List...**
 2. For each flow enter a name, an expiry date (`yyyy-MM-dd`) and its run URL.
 3. Click **Save**.
