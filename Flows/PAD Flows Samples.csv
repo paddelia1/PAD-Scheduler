@@ -1,0 +1,3 @@
+"Name","Expires","Enabled","RunUrl","TimeoutMinutes","OnTimeout"
+"RPA Challenge","2099-12-31","1","ms-powerautomate:/console/flow/run?environmentid=YOUR-ENVIRONMENT-ID&workflowid=YOUR-FLOW-ID","10","Wait"
+"Manipulate Excel data using SQL","2099-12-31","1","ms-powerautomate:/console/flow/run?environmentid=YOUR-ENVIRONMENT-ID&workflowid=YOUR-FLOW-ID","10","Wait"
