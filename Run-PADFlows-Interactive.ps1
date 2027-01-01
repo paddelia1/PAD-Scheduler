@@ -1,13 +1,13 @@
 <#
-    Script: PAD Flow Runner
+    Script: PAD Scheduler
     FileName: Run-PADFlows-Interactive.ps1
     Author: Philippe Addelia
     Created: 2025-01-10 01:00 PST
-    Modified: 2026-12-28 13:54 EST
+    Modified: 2027-01-01 14:48 EST
     Preferred Location: Scripts\PAD
     Purpose: Runs multiple PAD flows sequentially from CSV config, skipping disabled and expired flows.
              Supports interactive single-flow selection via -SelectFlow switch.
-    Version: 1.3.10
+    Version: 1.3.11
     Requires: Modules\PADEngine.psm1 and Modules\Run-PADFlows.ps1
 #>
 
@@ -159,7 +159,7 @@ function Show-ScheduleDialog {
 
     $dlg = New-Object System.Windows.Forms.Form
     Set-PADWindowIcon -Window $dlg
-    $dlg.Text = "PAD Schedules v1.3.10"
+    $dlg.Text = "PAD Schedules v1.3.11"
     $dlg.ClientSize = New-Object System.Drawing.Size(720, 560)
     $dlg.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterParent
     $dlg.FormBorderStyle = [System.Windows.Forms.FormBorderStyle]::FixedSingle
@@ -651,7 +651,7 @@ function Show-SupportDialog {
 
     $support = New-Object System.Windows.Forms.Form
     Set-PADWindowIcon -Window $support
-    $support.Text = "PAD Flow Runner Support"
+    $support.Text = "PAD Scheduler Support"
     $support.ClientSize = New-Object System.Drawing.Size(500, 235)
     $support.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterParent
     $support.FormBorderStyle = [System.Windows.Forms.FormBorderStyle]::FixedDialog
@@ -695,9 +695,9 @@ function Show-SupportDialog {
 
     if ($choice -eq [System.Windows.Forms.DialogResult]::Yes) {
         $body = @(
-            "Hello PAD Flow Runner Support Team,"
+            "Hello PAD Scheduler Support Team,"
             ""
-            "I need assistance with PAD Flow Runner. Please find my details below:"
+            "I need assistance with PAD Scheduler. Please find my details below:"
             ""
             "CONTACT INFORMATION:"
             "-------------------"
@@ -710,7 +710,7 @@ function Show-SupportDialog {
             ""
             "SYSTEM INFORMATION:"
             "------------------"
-            "PAD Flow Runner Version: $($version)"
+            "PAD Scheduler Version: $($version)"
             "Windows: $([System.Environment]::OSVersion.VersionString)"
             "PowerShell: $($PSVersionTable.PSVersion)"
             "Date: $(Get-Date -Format 'G')"
@@ -720,7 +720,7 @@ function Show-SupportDialog {
             "$($env:USERNAME)"
         ) -join "`r`n"
 
-        $subject = "PAD Flow Runner Support Request ($($version))"
+        $subject = "PAD Scheduler Support Request ($($version))"
         $mailto = "mailto:$($SupportEmail)?subject=$([System.Uri]::EscapeDataString($subject))&body=$([System.Uri]::EscapeDataString($body))"
         try {
             Start-Process $mailto
@@ -734,7 +734,7 @@ function Show-SupportDialog {
         $details = @(
             "Describe the issue here."
             ""
-            "PAD Flow Runner: $($Version)"
+            "PAD Scheduler: $($Version)"
             "Windows: $([System.Environment]::OSVersion.VersionString)"
             "PowerShell: $($PSVersionTable.PSVersion)"
         ) -join "`n"
@@ -832,7 +832,7 @@ function ConvertTo-PADHelpPage {
 <head>
 <meta charset="utf-8">
 <base href="$($folder)/">
-<title>PAD Flow Runner - User Guide</title>
+<title>PAD Scheduler - User Guide</title>
 <style>
 body { font-family: "Segoe UI", sans-serif; max-width: 860px; margin: 30px auto; padding: 0 20px; line-height: 1.55; color: #1f2328; }
 h1, h2 { border-bottom: 1px solid #d0d7de; padding-bottom: 4px; }
@@ -919,13 +919,13 @@ function Show-LogRetentionDialog {
     }
 }
 
-function Show-FlowRunnerGui {
+function Show-PADSchedulerGui {
     Add-Type -AssemblyName System.Windows.Forms
     Add-Type -AssemblyName System.Drawing
 
     $form = New-Object System.Windows.Forms.Form
     Set-PADWindowIcon -Window $form
-    $form.Text = "PAD Flow Runner v1.3.10"
+    $form.Text = "PAD Scheduler v1.3.11"
     $form.Size = New-Object System.Drawing.Size(780, 660)
     $form.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterScreen
     $form.FormBorderStyle = [System.Windows.Forms.FormBorderStyle]::FixedSingle
@@ -1466,7 +1466,7 @@ function Invoke-SingleFlow {
 # ============================================
 
 Write-PADLog "========================================"
-Write-PADLog "PAD Flow Runner - Started"
+Write-PADLog "PAD Scheduler - Started"
 Write-PADLog "Script: ${ScriptDir}"
 Write-PADLog "Config: ${ConfigPath}"
 Write-PADLog "Timeout: ${TimeoutMinutes} minutes per flow"
@@ -1484,7 +1484,7 @@ if (-not (Test-Path $PADExe)) {
 }
 
 if ($UseGui -or (-not $SelectFlow -and -not $PSBoundParameters.ContainsKey('ConfigPath'))) {
-    Show-FlowRunnerGui
+    Show-PADSchedulerGui
     exit 0
 }
 

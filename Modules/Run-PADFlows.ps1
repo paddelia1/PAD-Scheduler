@@ -1,13 +1,13 @@
 <#
-Script: PAD Flow Runner
+Script: PAD Scheduler
 FileName: Run-PADFlows.ps1
 Author: Philippe Addelia
 Created: 2025-01-10 01:00 PST
-Modified: 2026-12-28 17:41 EST
+Modified: 2027-01-01 14:48 EST
 Preferred Location: Scripts\PAD\Modules
 Purpose: Runs multiple PAD flows sequentially from CSV config, skipping disabled and expired flows.
          Tracks each flow's PAD.RobotV2 process, applies per-flow timeouts and detects failed launches.
-Version: 1.3.4
+Version: 1.3.5
 Requires: Modules\PADEngine.psm1
 CSV optional columns:
          TimeoutMinutes - expected maximum runtime in minutes (blank = -TimeoutMinutes, default 30)
@@ -122,7 +122,7 @@ Initialize-PADEngine -LogFile $LogFile -Quiet ([bool]$Quiet) -PADExe $PADExe -Ro
 # ============================================
 
 Write-PADLog "========================================"
-Write-PADLog "PAD Flow Runner - Started"
+Write-PADLog "PAD Scheduler - Started"
 Write-PADLog "Script: $ScriptDir"
 Write-PADLog "Config: $ConfigPath"
 Write-PADLog "Timeout: $TimeoutMinutes minutes per flow (default, override per flow with the TimeoutMinutes CSV column)"
