@@ -10,7 +10,7 @@ In the Power Automate console, open **Settings** (gear icon) and, on the **Gener
 
 ## Main window
 
-![PAD Flow Runner main window](images/main-window.png)
+![PAD Scheduler main window](images/main-window.png)
 
 | Control | What it does |
 |---|---|

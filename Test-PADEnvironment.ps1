@@ -3,10 +3,10 @@ Script            : PAD Environment Check
 FileName          : Test-PADEnvironment.ps1
 Author            : Philippe Addelia
 Created           : 2026-12-27 16:33 EST
-Modified          : 2026-12-27 16:48 EST
+Modified          : 2027-01-01 14:48 EST
 Preferred Location: Scripts\PAD (project root)
-Version           : 1.3.2
-Purpose           : Checks that this computer can run PAD Flow Runner: Windows, PowerShell,
+Version           : 1.3.3
+Purpose           : Checks that this computer can run PAD Scheduler: Windows, PowerShell,
                     Power Automate for desktop, the robot (PAD.RobotV2) and the project files.
                     Changes nothing apart from a temporary write test in the project folder.
                     Exit code 0 = no failures, 1 = at least one failure.
@@ -31,7 +31,7 @@ if ($IsWindowsHost) {
     Add-Check -Check "Windows" -Result "PASS" -Detail ([System.Environment]::OSVersion.VersionString)
 }
 else {
-    Add-Check -Check "Windows" -Result "FAIL" -Detail "PAD Flow Runner runs on Windows only."
+    Add-Check -Check "Windows" -Result "FAIL" -Detail "PAD Scheduler runs on Windows only."
 }
 
 # PowerShell

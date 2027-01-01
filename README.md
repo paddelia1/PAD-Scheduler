@@ -1,4 +1,4 @@
-# PAD Flow Runner
+# PAD Scheduler
 
 Run and schedule Power Automate for desktop (PAD) flows on Windows from a simple window.
 
@@ -10,7 +10,7 @@ Run and schedule Power Automate for desktop (PAD) flows on Windows from a simple
 - Per-flow timeouts, logs with retention, and a CSV run history you can open in Excel
 - Two sample flows to try
 
-![PAD Flow Runner main window](Doc/images/main-window.png)
+![PAD Scheduler main window](Doc/images/main-window.png)
 
 ## Requirements
 
@@ -42,6 +42,16 @@ powershell -ExecutionPolicy Bypass -File .\Run-PADFlows-Interactive.ps1
 | `Logs/` | Logs and run history (created on first run) |
 | `Modules/` | Engine, command-line runner and assets; needed to run, edit only if you work on the code |
 | `Doc/` | Documentation |
+
+## How it's made
+
+PAD Scheduler is my own design, built with AI as an assistant.
+
+- **What I did:** I spent years running my PAD flows on a schedule with scripts and a separate scheduling program, and wanted one tool with a simple window. I own the design, the flow and the business logic.
+- **What AI did:** Claude and its agents wrote the bulk of the PowerShell code and helped manage this repository. I also use Gemini, ChatGPT, Kiro and Perplexity for research and cross-checks.
+- **How it was checked:** I review the code for correctness and have AI change it when I want a different pattern or approach. My own flows now run on this scheduler. The sample web form flow completed the RPA Challenge with [70 out of 70 fields](Doc/images/rpa-challenge-score.png) correct.
+
+I build my own PAD flows without AI. The web form sample is an exception: it was made with Microsoft Copilot and Claude.
 
 Copyright 2026 Philippe Addelia
 
